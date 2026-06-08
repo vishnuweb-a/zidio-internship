@@ -1,6 +1,6 @@
 import {Router} from 'express'
 import {registerUser, verifyUser, loginUser, logoutUser, forgotPassword, validateForgotPassword,me} from '../controller/userAuth.controller.js'
-import { registerLimiter, loginLimiter, otpLimiter } from '../middleware/authMiddleware.js'
+import { registerLimiter, loginLimiter, otpLimiter } from '../middleware/limiter.middleware.js'
 const authUserRoutes  = Router()
 
 /**
