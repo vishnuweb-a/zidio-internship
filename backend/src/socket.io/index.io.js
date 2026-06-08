@@ -1,4 +1,4 @@
-import {roomConnection,roomDisconnection,roomJoining} from './room.create.js'
+import {roomConnection,roomDisconnection} from './room.create.js'
 
 const registerSocket = (io) => {
 
@@ -7,7 +7,7 @@ const registerSocket = (io) => {
     (socket) => {
       console.log("User connected:", socket.id);
       roomConnection(io, socket);
-      roomJoining(io, socket);
+     
       roomDisconnection(io, socket);
     }
   );

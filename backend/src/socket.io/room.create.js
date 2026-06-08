@@ -1,8 +1,15 @@
+const socketToemail = Map()
+const emailToSocket = Map()
+
 const roomConnection = (io, socket) => {
-  socket.on("join-room", (userId, roomId) => {
-     socket.join(roomId);
+
+    emailToSocketIdMap.set(email, socket.id);
+    socketidToEmailMap.set(socket.id, email);
+  socket.on("join-room", (user, roomId,email) => {
+     
      // Notify everyone else in the room
-     socket.to(roomId).emit("user-joined", `${userId} joined the room`);
+     io.to(roomId).emit(`${user} with emailID ${email} joined the room`);
+     socket.join(roomId);
      // Send a confirmation event back to the user who just joined
      socket.emit("room-connected", `You successfully joined room ${roomId}`);
   });
@@ -15,12 +22,6 @@ const roomDisconnection = (io, socket) => {
   });
 }
 
-const roomJoining = (io,socket)=>{
-     socket.on("join-room",(userId,roomId)=>{
-        socket.join(roomId)
-        socket.to(roomId).emit("user-joined",`${userId} joined the room`)
 
-     })
-}
 
-export {roomConnection,roomDisconnection,roomJoining}
+export {roomConnection,roomDisconnection}
