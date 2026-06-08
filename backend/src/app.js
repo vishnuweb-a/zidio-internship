@@ -5,6 +5,7 @@ import cookieParser from 'cookie-parser'
 import authUserRoutes from './routes/userAuth.routes.js'
 import swaggerui from 'swagger-ui-express'
 import swaggerSpec from './config/swagger.config.js'
+import Room from  './routes/room.routes.js'
 
 
 
@@ -26,6 +27,7 @@ app.use(
   swaggerui.setup(swaggerSpec)
 );
 app.use('/api/auth', authUserRoutes)
+app.use('/api/user',Room)
 
 
 
